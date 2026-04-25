@@ -1,5 +1,5 @@
 import github from '../assets/github.png';
-import { RiLinkedinBoxFill, RiTwitterXFill } from "react-icons/ri";
+import { RiLinkedinBoxFill } from "react-icons/ri";
 
 export const Footer = () => {
     return (

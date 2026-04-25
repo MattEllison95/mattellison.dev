@@ -1,8 +1,8 @@
 import { useDynamicStyles } from '../components/AuroraBackground.jsx';
 import mattImage from '../assets/matt.jpg';
 import { useScroll, useTransform, motion } from 'framer-motion';
-import {FiArrowDown, FiMail, FiPhone} from 'react-icons/fi';
-import { RiGithubFill, RiLinkedinBoxFill, RiTwitterXFill } from "react-icons/ri";
+import {FiArrowDown, FiMail} from 'react-icons/fi';
+import { RiGithubFill, RiLinkedinBoxFill } from "react-icons/ri";
 
 export const Hero = () => {
     const { border, boxShadow } = useDynamicStyles();

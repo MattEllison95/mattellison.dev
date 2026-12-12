@@ -25,6 +25,15 @@ const skills = [
   ["Delivery", "Sprint planning, QA coordination, feature flags, remote configuration, App Store and Google Play releases"],
 ];
 
+function EmailLink() {
+  const email = "matt@ellison.email";
+  return (
+    <a className="email" href={`mailto:${email}`}>
+      <span className="icon" aria-hidden="true" />{email}
+    </a>
+  );
+}
+
 function Header() {
   const [expanded, setExpanded] = useState(false);
   const [dark, setDark] = useState(document.documentElement.dataset.theme === "dark");
@@ -48,6 +57,7 @@ function Header() {
         document.getElementById("menu").focus();
       }
     }}>
+      <EmailLink />
       <button id="menu" aria-controls="navigation" aria-expanded={expanded}
         onClick={() => setExpanded(!expanded)}>Menu</button>
       <nav id="navigation" aria-label="Resume sections" className={expanded ? "expanded" : ""}>
@@ -182,9 +192,12 @@ function App() {
             <a key={id} href={`#${id}`}>{label}</a>
           ))}
         </nav>
+        <EmailLink />
+        <div className="credits">
+          <span>© {new Date().getFullYear()} Matt Ellison</span>
+          <a href="https://ansimuz.itch.io/mountain-dusk-parallax-background">Pixel art by Luis Zuno (Ansimuz)</a>
+        </div>
         <a href="#top">Back to top <span className="icon" aria-hidden="true" /></a>
-        <span>© {new Date().getFullYear()} Matt Ellison</span>
-        <a href="https://ansimuz.itch.io/mountain-dusk-parallax-background">Pixel art by Luis Zuno (Ansimuz)</a>
       </footer>
     </>
   );

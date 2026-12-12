@@ -1,11 +1,22 @@
 import { useState } from "react";
 import { FaGithub, FaLinkedin } from "react-icons/fa6";
 
+const sections = ["Experience", "Projects", "Skills", "Education"];
+
+const roles = [
+  ["Technical Team Lead", "Jan 2026 – Present"],
+  ["Lead Software Engineer", "Jul 2022 – Dec 2025"],
+  ["Software Engineer", "Jan 2021 – Jul 2022"],
+  ["Junior Software Engineer", "May 2019 – Jan 2021"],
+  ["Software Developer Intern", "Nov 2017 – May 2019"],
+];
+
 const skills = [
   ["Mobile", "Swift, Objective-C, UIKit, iOS SDK, Kotlin, Android SDK, Kotlin Multiplatform, React Native"],
   ["Backend & data", "Java, Spring Boot, REST APIs, SQL, data warehousing, mobile analytics"],
+  ["AI & automation", "I build editorial tools with LLM APIs and use MCP to connect AI agents to our CMS and data warehouse. These tools cut manual work and lowered our cost per content item."],
   ["Device features", "Bluetooth, iBeacon, location services, push notifications, offline storage"],
-  ["Integrations", "Payments, booking platforms, email, customer acquisition tools, LLM APIs and agent workflows"],
+  ["Integrations", "Payments, booking platforms, email and customer acquisition tools"],
   ["Delivery", "Sprint planning, QA coordination, feature flags, remote configuration, App Store and Google Play releases"],
 ];
 
@@ -35,7 +46,7 @@ function Header() {
       <button id="menu" aria-controls="navigation" aria-expanded={expanded}
         onClick={() => setExpanded(!expanded)}>Menu</button>
       <nav id="navigation" aria-label="Resume sections" className={expanded ? "expanded" : ""}>
-        {["Experience", "Projects", "Skills", "Education"].map(label => (
+        {sections.map(label => (
           <a key={label} href={`#${label.toLowerCase()}`} onClick={() => setExpanded(false)}>{label}</a>
         ))}
       </nav>
@@ -80,9 +91,20 @@ function Experience() {
   return (
     <section id="experience" aria-labelledby="experience-heading">
       <h2 id="experience-heading">Experience</h2>
-      <article className="record">
+      <article className="record job">
         <div className="job-meta">
-          <p className="date">Nov 2017 – Present <span>Remote</span></p>
+          <h3><a className="external" href="https://travelstorys.com/">TravelStorysGPS, LLC</a></h3>
+          <p className="date">Nov 2017 – Present · Remote</p>
+          <ol className="timeline" aria-label="Roles at TravelStorysGPS, most recent first">
+            {roles.map(([title, dates]) => (
+              <li key={title}>{title}<span>{dates}</span></li>
+            ))}
+          </ol>
+        </div>
+        <div className="job-description">
+          <p>Hands-on engineer on a two-person engineering team building a location-based audio content platform. My work spans native iOS and Android apps, backend services, an internal CMS, analytics infrastructure, and customer-facing web properties.</p>
+          <p>I take features from early product conversations through public release, including a major rearchitecture from single-purpose audio player to broader engagement platform. I built the analytics setup now used for product decisions, designed content and localization tooling that turns week-long manual work into a single session, and added AI-assisted workflows that reduce editorial overhead.</p>
+          <p>I also own third-party integrations across payments, booking, email, and customer acquisition tooling, coordinate with QA, help scope sprint work, and manage App Store and Google Play releases.</p>
           <ul aria-label="Experience highlights">
             <li>Product rearchitecture</li>
             <li>Unified analytics layer</li>
@@ -90,13 +112,6 @@ function Experience() {
             <li>AI-assisted editorial workflows</li>
             <li>Store-compliant integrations</li>
           </ul>
-        </div>
-        <div className="job-description">
-          <h3>Technical Team Lead</h3>
-          <a className="external company" href="https://travelstorys.com/">TravelStorysGPS, LLC</a>
-          <p>Hands-on engineer on a two-person engineering team building a location-based audio content platform. My work spans native iOS and Android apps, backend services, an internal CMS, analytics infrastructure, and customer-facing web properties.</p>
-          <p>I take features from early product conversations through public release, including a major rearchitecture from single-purpose audio player to broader engagement platform. I built the analytics setup now used for product decisions, designed content and localization tooling that turns week-long manual work into a single session, and added AI-assisted workflows that reduce editorial overhead.</p>
-          <p>I also own third-party integrations across payments, booking, email, and customer acquisition tooling, coordinate with QA, help scope sprint work, and manage App Store and Google Play releases.</p>
         </div>
       </article>
     </section>
@@ -150,9 +165,14 @@ function App() {
         </section>
       </main>
       <footer className="wrap">
+        <nav aria-label="Footer">
+          {sections.map(label => (
+            <a key={label} href={`#${label.toLowerCase()}`}>{label}</a>
+          ))}
+        </nav>
+        <a href="#top">Back to top <span className="icon" aria-hidden="true" /></a>
         <span>© {new Date().getFullYear()} Matt Ellison</span>
         <a href="https://ansimuz.itch.io/mountain-dusk-parallax-background">Pixel art by Luis Zuno (Ansimuz)</a>
-        <a href="#top">Back to top <span className="icon" aria-hidden="true" /></a>
       </footer>
     </>
   );

@@ -22,7 +22,9 @@
   h1, [data-theme=light] h1 { margin: 0; font: 750 28pt/1 'DM Sans', sans-serif; text-shadow: none; }
   .role { margin: 4pt 0 8pt; font: 600 14pt/1.2 'DM Sans', sans-serif; letter-spacing: 0; }
   .summary { max-width: none; font-size: 1em; line-height: inherit; }
-  .links { position: absolute; top: 6pt; right: 0; margin: 0; gap: 10pt; }
+  .links { position: absolute; top: 2pt; right: 0; margin: 0; gap: 3pt 10pt; }
+  .links .email { grid-column: 1 / -1; grid-row: 1; justify-self: end; }
+  .links .email .icon { display: none; }
   .links a, .links .print-only { display: block; min-height: 0; text-decoration: underline; }
   main section { padding-top: 10pt; }
   h2 { font-size: 14pt; margin-bottom: 7pt; border-bottom: 1pt solid #aaa; padding-bottom: 3pt; }

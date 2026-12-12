@@ -36,8 +36,7 @@ nav { gap: clamp(22px, 3vw, 40px); }
   white-space: nowrap;
 }
 .email .icon { --icon: url('pixelarticons/svg/mail.svg'); font-size: 1.1rem; }
-header .email { margin-right: auto; }
-header .email .icon { color: var(--hero-accent); }
+.intro .email .icon { color: var(--hero-accent); }
 footer .email { color: var(--text); }
 footer .email .icon { color: var(--accent); }
 #menu { display: none; }
@@ -48,11 +47,14 @@ footer .email .icon { color: var(--accent); }
   height: 44px;
   margin-right: -10px;
   font-size: 1.25rem;
+  -webkit-tap-highlight-color: transparent;
 }
 .theme .icon { --icon: url('pixelarticons/svg/sun.svg'); }
 [data-theme=light] .theme .icon { --icon: url('pixelarticons/svg/moon-stars.svg'); }
-:is(header, .links) a:hover, header button:hover { color: var(--hero-accent); }
-.theme:hover { transform: rotate(15deg); }
+:is(header, .links) a:hover, #menu:hover, .theme:active { color: var(--hero-accent); }
+@media (hover: hover) {
+  .theme:hover { color: var(--hero-accent); }
+}
 
 .intro {
   padding-block: clamp(75px, 6.3vw, 104px) clamp(104px, 9vw, 166px);
@@ -80,10 +82,18 @@ h1 {
   text-wrap: pretty;
 }
 
-.links { gap: clamp(18px, 2vw, 32px); margin-top: 32px; }
+.links {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  justify-content: start;
+  column-gap: clamp(18px, 2vw, 32px);
+  margin-top: 22px;
+}
+.links .email { grid-column: 2 / -1; justify-self: start; font-weight: 600; }
 .links a { gap: 8px; min-height: 46px; font-size: .98rem; font-weight: 700; }
 .links svg { font-size: 1.3rem; }
 .links .download {
+  grid-row: span 2;
   background: var(--button);
   color: var(--bg);
   padding: 0 18px;
@@ -206,14 +216,12 @@ footer a[href="#top"] .icon { --icon: url('pixelarticons/svg/arrow-up.svg'); mar
 @media screen and (max-width: 1100px) {
   .wrap { width: 88%; }
   .record, dl > div { grid-template-columns: 30% 1fr; }
-  .links { gap: 18px; }
+  .links { column-gap: 18px; }
 }
 @media screen and (max-width: 900px) {
   header, nav { gap: 20px; }
-  .links { flex-wrap: wrap; max-width: 335px; gap: 16px 22px; }
-  .links .download { margin-right: 100px; }
   .summary { max-width: 45vw; }
-  .intro { padding-block: 62px 78px; }
+  .intro { padding-block: 62px 94px; }
 }
 @media screen and (max-width: 767px) {
   .wrap { width: 88%; }
@@ -239,8 +247,7 @@ footer a[href="#top"] .icon { --icon: url('pixelarticons/svg/arrow-up.svg'); mar
   h1 { font-size: clamp(4rem, 18vw, 6.5rem); }
   .role { font-size: 1.2rem; margin-block: 15px; }
   .summary { max-width: 26em; font-size: 1rem; }
-  .links { max-width: none; margin-top: 23px; gap: 12px 22px; }
-  .links .download { margin: 0; }
+  .links { margin-top: 23px; }
   .record, dl > div, .projects { grid-template-columns: 1fr; gap: 4px; }
   .projects { gap: 26px; }
   h2 { font-size: 1.9rem; gap: 10px; margin-bottom: 24px; }
@@ -261,6 +268,9 @@ footer a[href="#top"] .icon { --icon: url('pixelarticons/svg/arrow-up.svg'); mar
 @media screen and (max-width: 510px) {
   #projects-heading { font-size: clamp(1.5rem, 7.5vw, 1.9rem); }
   footer nav { grid-template-columns: 1fr auto; }
-  .links { display: grid; grid-template-columns: auto auto; justify-content: start; }
-  .links .download { grid-column: 1 / -1; justify-self: start; }
+}
+@media screen and (max-width: 510px), screen and (min-width: 768px) and (max-width: 900px) {
+  .links { grid-template-columns: auto auto; column-gap: 22px; }
+  .links .download, .links .email { grid-column: 1 / -1; justify-self: start; }
+  .links .download { grid-row: auto; margin-bottom: 10px; }
 }

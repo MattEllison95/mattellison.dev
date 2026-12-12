@@ -57,7 +57,6 @@ function Header() {
         document.getElementById("menu").focus();
       }
     }}>
-      <EmailLink />
       <button id="menu" aria-controls="navigation" aria-expanded={expanded}
         onClick={() => setExpanded(!expanded)}>Menu</button>
       <nav id="navigation" aria-label="Resume sections" className={expanded ? "expanded" : ""}>
@@ -95,6 +94,7 @@ function Intro() {
           </a>
           <a href="https://github.com/MattEllison95"><FaGithub aria-hidden="true" />GitHub</a>
           <a href="https://www.linkedin.com/in/matt-ellison-835a01b9/"><FaLinkedin aria-hidden="true" />LinkedIn</a>
+          <EmailLink />
           <a className="print-only" href="https://mattellison.dev">mattellison.dev</a>
         </div>
       </section>

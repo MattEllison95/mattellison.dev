@@ -32,9 +32,6 @@ function Header() {
         document.getElementById("menu").focus();
       }
     }}>
-      <a className="brand" href="#top" onClick={() => setExpanded(false)}>
-        <span className="icon coffee" aria-hidden="true" />mattellison.dev
-      </a>
       <button id="menu" aria-controls="navigation" aria-expanded={expanded}
         onClick={() => setExpanded(!expanded)}>Menu</button>
       <nav id="navigation" aria-label="Resume sections" className={expanded ? "expanded" : ""}>

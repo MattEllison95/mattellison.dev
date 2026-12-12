@@ -11,27 +11,20 @@
   mask: var(--icon) center / contain no-repeat;
 }
 
-header, nav, .brand, .links, .links a, footer, footer a, h2 {
+header, nav, .links, .links a, footer, footer a, h2 {
   display: flex;
   align-items: center;
 }
 
 header {
   position: relative;
+  justify-content: flex-end;
   height: 80px;
   gap: 36px;
   font-weight: 600;
   font-size: .95rem;
 }
 
-.brand {
-  margin-right: auto;
-  gap: .6rem;
-  font: bold 1.02rem var(--mono);
-  letter-spacing: -.045em;
-}
-
-.coffee { --icon: url('/coffee.svg'); color: var(--hero-accent); font-size: 1.65rem; }
 nav { gap: clamp(22px, 3vw, 40px); }
 #menu { display: none; }
 .theme {
@@ -169,8 +162,6 @@ footer .icon { --icon: url('pixelarticons/svg/arrow-up.svg'); margin-left: 6px; 
 @media screen and (max-width: 767px) {
   .wrap { width: 88%; }
   header { height: 68px; gap: 12px; }
-  .brand { font-size: .91rem; gap: 6px; }
-  .coffee { font-size: 1.35rem; }
   #menu { display: block; min-height: 44px; }
   nav { display: none; }
   nav.expanded {

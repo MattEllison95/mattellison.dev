@@ -9,10 +9,14 @@ Run `npm ci` and `npm run dev`. Check changes with `npm run lint` and
 
 ## Updating the resume
 
-Edit the resume content in `src/App.jsx`. The print layout in `src/print.css`
-uses the same content. After changing it, print the page to PDF in Chrome
-with US Letter paper, default scale and browser headers and footers disabled.
-Verify the result fits one page and save it as `public/Matt-Ellison-Resume.pdf`.
+Edit the website summary in `src/App.jsx`. The print layout in `src/print.css`
+applies when a visitor prints the page.
+
+The download is Matt’s full two-page resume. Edit `resume/index.html` and
+`resume/resume.css` separately from the website summary. After `npm ci`,
+open `resume/index.html` directly in Chrome and save it as a PDF using US Letter,
+default scale and margins, and no browser headers or footers. Check both pages
+and the contact links before replacing `public/Matt-Ellison-Resume.pdf`.
 
 ## Artwork and licenses
 

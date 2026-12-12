@@ -1,0 +1,58 @@
+@font-face {
+  font-family: "DM Sans";
+  font-weight: 100 900;
+  src: url("../node_modules/@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2") format("woff2");
+}
+
+@page { size: letter; margin: .57in .65in; }
+
+body {
+  margin: 0 auto;
+  max-width: 7.2in;
+  font: 10.5pt/1.35 "DM Sans", sans-serif;
+  color: #2b2930;
+}
+
+h1, h2, h3, p, ul, dl, dd { margin: 0; }
+h1, h2, h3, dt, strong { color: #17141d; }
+h1 { font-size: 28pt; font-weight: 750; line-height: 1; letter-spacing: -.025em; }
+h2 {
+  margin: 14pt 0 7pt;
+  border-bottom: 1pt solid #aaa;
+  padding-bottom: 3pt;
+  font-size: 14pt;
+  letter-spacing: -.035em;
+  line-height: 1.15;
+}
+h3 { font-size: 11.5pt; letter-spacing: -.02em; }
+a { color: inherit; text-underline-offset: 1.5pt; }
+header, .heading, .continuation, h2 {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+header { align-items: center; margin-bottom: 13pt; }
+.role { margin-top: 4pt; font-size: 14pt; font-weight: 600; color: #623a45; }
+.contact { text-align: right; line-height: 1.75; }
+.contact a { margin-left: 7pt; font-weight: 650; }
+.heading { margin-bottom: 4pt; }
+.heading a { color: #623a45; text-decoration: none; }
+span, .positions dd { color: #48424c; font-size: 10pt; font-weight: 500; letter-spacing: 0; }
+.positions { margin: 9pt 0 12pt; }
+.positions div { display: flex; align-items: baseline; justify-content: space-between; }
+.positions div + div { margin-top: 4pt; }
+dt { font-weight: 660; }
+ul { padding-left: 13pt; list-style: square; }
+li { padding-left: 3pt; margin-top: 6pt; }
+ul:first-of-type li { margin-top: 9pt; }
+main > p:first-child, ul:first-of-type { line-height: 1.43; }
+main > p, li, dd { text-wrap: pretty; }
+.skills dd { text-wrap: balance; }
+li::marker { color: #623a45; font-size: .85em; }
+.continuation { break-before: page; font-size: 13pt; }
+.skills div { display: grid; grid-template-columns: 27% 1fr; }
+.skills div + div { margin-top: 5pt; }
+@media screen {
+  body { padding: .57in .65in; }
+  .continuation { margin-top: 3rem; }
+}

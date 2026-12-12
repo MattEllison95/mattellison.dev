@@ -139,7 +139,7 @@ function IndependentWork() {
       <h2 id="projects-heading">Independent Work</h2>
       <div className="record job company">
         <div>
-          <h3>XYZZY, LLC</h3>
+          <h3>XYZZY LLC</h3>
           <p className="founder">Founder &amp; Software Engineer</p>
         </div>
         <p>I run XYZZY, an independent software and hardware company. I take products from initial concept through development, deployment, and ongoing customer support.</p>

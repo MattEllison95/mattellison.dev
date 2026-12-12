@@ -165,7 +165,9 @@ main :is(p, ul, dd) { font-size: 1.045rem; color: var(--body); }
 }
 .job-description li { padding-left: .25rem; }
 li::marker { color: var(--accent); font-size: .85em; }
-.projects { display: grid; grid-template-columns: 1fr 1fr; gap: 7%; }
+.company .founder { margin-top: 6px; font-size: 1rem; font-weight: 650; color: var(--accent); }
+.projects { display: grid; grid-template-columns: 1fr 1fr; gap: 7%; margin-top: 32px; }
+.projects h4 { margin: 0; font-size: 1.2rem; line-height: 1.3; letter-spacing: -.02em; }
 .projects p, #education h3 + p { margin-top: 12px; }
 dl { display: grid; gap: 20px; }
 dt { font-weight: 680; font-size: 1.1rem; }
@@ -231,6 +233,7 @@ footer .icon { --icon: url('pixelarticons/svg/arrow-up.svg'); margin-left: 6px; 
   main :is(p, ul, dd) { font-size: 1rem; }
   .record .date { margin-bottom: 6px; font-size: .85rem; }
   .record.job { grid-template-columns: 1fr; gap: 26px; }
+  .record.company { gap: 12px; }
   .timeline { margin-top: 24px; }
   .timeline li:not(:last-child) { padding-bottom: 16px; }
   .job-description ul { grid-template-columns: 1fr; }
@@ -241,6 +244,8 @@ footer .icon { --icon: url('pixelarticons/svg/arrow-up.svg'); margin-left: 6px; 
   footer a[href="#top"] { margin-bottom: 12px; }
 }
 @media screen and (max-width: 510px) {
+  #projects-heading { font-size: clamp(1.5rem, 7.5vw, 1.9rem); }
+  footer nav { grid-template-columns: 1fr auto; }
   .links { display: grid; grid-template-columns: auto auto; justify-content: start; }
   .links .download { grid-column: 1 / -1; justify-self: start; }
 }

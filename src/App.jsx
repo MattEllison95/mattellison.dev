@@ -1,7 +1,12 @@
 import { useState } from "react";
 import { FaGithub, FaLinkedin } from "react-icons/fa6";
 
-const sections = ["Experience", "Projects", "Skills", "Education"];
+const sections = [
+  ["experience", "Experience"],
+  ["projects", "Independent Work"],
+  ["skills", "Skills"],
+  ["education", "Education"],
+];
 
 const roles = [
   ["Technical Team Lead", "Jan 2026 – Present"],
@@ -46,8 +51,8 @@ function Header() {
       <button id="menu" aria-controls="navigation" aria-expanded={expanded}
         onClick={() => setExpanded(!expanded)}>Menu</button>
       <nav id="navigation" aria-label="Resume sections" className={expanded ? "expanded" : ""}>
-        {sections.map(label => (
-          <a key={label} href={`#${label.toLowerCase()}`} onClick={() => setExpanded(false)}>{label}</a>
+        {sections.map(([id, label]) => (
+          <a key={id} href={`#${id}`} onClick={() => setExpanded(false)}>{label}</a>
         ))}
       </nav>
       <button className="theme" aria-label={`Switch to ${dark ? "light" : "dark"} mode`}
@@ -118,17 +123,24 @@ function Experience() {
   );
 }
 
-function Projects() {
+function IndependentWork() {
   return (
     <section id="projects" aria-labelledby="projects-heading">
-      <h2 id="projects-heading">Projects</h2>
+      <h2 id="projects-heading">Independent Work</h2>
+      <div className="record job company">
+        <div>
+          <h3>XYZZY, LLC</h3>
+          <p className="founder">Founder &amp; Software Engineer</p>
+        </div>
+        <p>I run XYZZY, an independent software and hardware company. I take products from initial concept through development, deployment, and ongoing customer support.</p>
+      </div>
       <div className="projects">
         <article>
-          <h3><a className="external" href="https://setaside.money/">Set Aside Money</a></h3>
+          <h4><a className="external" href="https://setaside.money/">Set Aside Money</a></h4>
           <p>A budgeting app that helps you set money aside for upcoming expenses and see what’s left to spend. I work on the mobile apps, web interface and bank connections.</p>
         </article>
         <article>
-          <h3><a className="external" href="https://macmesh.xyzzy.computer/">MacMesh</a></h3>
+          <h4><a className="external" href="https://macmesh.xyzzy.computer/">MacMesh</a></h4>
           <p>A way to send messages over mesh radio from a vintage Macintosh. A board plugs into the modem port, and the software runs on System 6 and 7.</p>
         </article>
       </div>
@@ -143,7 +155,7 @@ function App() {
       <Intro />
       <main className="wrap">
         <Experience />
-        <Projects />
+        <IndependentWork />
         <section id="skills" aria-labelledby="skills-heading">
           <h2 id="skills-heading">Skills</h2>
           <dl>
@@ -166,8 +178,8 @@ function App() {
       </main>
       <footer className="wrap">
         <nav aria-label="Footer">
-          {sections.map(label => (
-            <a key={label} href={`#${label.toLowerCase()}`}>{label}</a>
+          {sections.map(([id, label]) => (
+            <a key={id} href={`#${id}`}>{label}</a>
           ))}
         </nav>
         <a href="#top">Back to top <span className="icon" aria-hidden="true" /></a>

@@ -1,4 +1,4 @@
-@page { size: letter; margin: .57in .65in; }
+@page { size: letter; margin: .48in .55in; }
 
 @media print {
   :root, :root[data-theme] {
@@ -11,8 +11,8 @@
     --muted: #48424c;
     --bg: white;
     --sky: white;
-    font-size: 10.5pt;
-    line-height: 1.32;
+    font-size: 10pt;
+    line-height: 1.28;
   }
   header, footer, .skip, .landscape, .links .download, .links svg,
   .degree, h2::before, h2::after, .external::after { display: none; }
@@ -24,14 +24,14 @@
   .summary { max-width: none; font-size: 1em; line-height: inherit; }
   .links { position: absolute; top: 6pt; right: 0; margin: 0; gap: 10pt; }
   .links a, .links .print-only { display: block; min-height: 0; text-decoration: underline; }
-  main section { padding-top: 13pt; }
+  main section { padding-top: 10pt; }
   h2 { font-size: 14pt; margin-bottom: 7pt; border-bottom: 1pt solid #aaa; padding-bottom: 3pt; }
   h3 { font-size: 11.5pt; }
   .record, dl > div { grid-template-columns: 25% 1fr; }
   .record .date { font: 500 10pt/1.5 'DM Sans', sans-serif; letter-spacing: 0; }
   main :is(p, ul, dd), dt { font-size: 1em; }
   .record.job { grid-template-columns: 30% 1fr; gap: 10pt; }
-  .job-meta h3 { font-size: 10.5pt; }
+  .job-meta h3 { font-size: 10pt; }
   .job-meta .date, .timeline span { font: 9pt/1.3 "DM Sans", sans-serif; }
   .timeline { font-size: 9.5pt; margin-top: 11pt; }
   .timeline li { padding-left: 0; }
@@ -39,6 +39,8 @@
   .timeline li::before, .timeline li::after, .job-description ul { display: none; }
   .job-description p + p { margin-top: 6pt; }
   .projects p, #education h3 + p { margin-top: 4pt; }
-  .projects { gap: 20pt; }
-  dl { gap: 4pt; }
+  .company .founder { margin-top: 2pt; font-size: 9.5pt; }
+  .projects { gap: 20pt; margin-top: 7pt; }
+  .projects h4 { font-size: 10pt; }
+  dl { gap: 3pt; }
 }

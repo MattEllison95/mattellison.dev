@@ -1,210 +1,160 @@
-import { useEffect, useState } from "react";
-import { FiBarChart2, FiCode, FiCpu, FiDatabase, FiGitBranch, FiGithub, FiLayers, FiLinkedin, FiMoon, FiRefreshCw, FiServer, FiSmartphone, FiSun, FiTool, FiUsers, FiWifi, FiZap } from "react-icons/fi";
-import { SiAndroid, SiApple } from "react-icons/si";
-import mattImage from "./assets/matt.jpg";
-import travelStorysLogo from "./assets/travelstorys.png";
-import uccsLogo from "./assets/uccs.jpg";
+import { useState } from "react";
+import { FaGithub, FaLinkedin } from "react-icons/fa6";
 
-const skillCategories = [
-  {
-    label: "Core Competencies",
-    items: [
-      { name: "Cross-platform mobile development", icon: FiSmartphone },
-      { name: "Backend and API design", icon: FiServer },
-      { name: "Data architecture and analytics", icon: FiBarChart2 },
-      { name: "AI/LLM integration", icon: FiZap },
-      { name: "Third-party platform integrations", icon: FiLayers },
-      { name: "Sprint planning and release management", icon: FiRefreshCw },
-      { name: "Cross-functional collaboration", icon: FiUsers },
-    ],
-  },
-  {
-    label: "Technical Skills",
-    items: [
-      { name: "Swift", icon: SiApple },
-      { name: "Objective-C", icon: SiApple },
-      { name: "UIKit", icon: SiApple },
-      { name: "Kotlin", icon: SiAndroid },
-      { name: "Kotlin Multiplatform", icon: FiSmartphone },
-      { name: "iOS SDK", icon: SiApple },
-      { name: "Android SDK", icon: SiAndroid },
-      { name: "Java Spring Boot", icon: FiServer },
-      { name: "RESTful API design", icon: FiCode },
-      { name: "SQL", icon: FiDatabase },
-    ],
-  },
-  {
-    label: "Platform Work",
-    items: [
-      { name: "Bluetooth/iBeacon", icon: FiWifi },
-      { name: "Location services", icon: FiSmartphone },
-      { name: "Push notifications", icon: FiSmartphone },
-      { name: "Offline-first architecture", icon: FiLayers },
-      { name: "Cloud data warehousing", icon: FiDatabase },
-      { name: "Mobile analytics platforms", icon: FiBarChart2 },
-      { name: "Remote config", icon: FiTool },
-      { name: "Feature flagging", icon: FiGitBranch },
-    ],
-  },
-  {
-    label: "Automation & Integrations",
-    items: [
-      { name: "LLM API integrations", icon: FiCpu },
-      { name: "AI-assisted content pipelines", icon: FiZap },
-      { name: "Agentic workflows", icon: FiTool },
-      { name: "Payments APIs", icon: FiServer },
-      { name: "Booking platforms", icon: FiLayers },
-      { name: "Email infrastructure", icon: FiCode },
-      { name: "Customer acquisition tooling", icon: FiBarChart2 },
-      { name: "App Store and Google Play releases", icon: FiGitBranch },
-    ],
-  },
+const skills = [
+  ["Mobile", "Swift, Objective-C, UIKit, iOS SDK, Kotlin, Android SDK, Kotlin Multiplatform, React Native"],
+  ["Backend & data", "Java, Spring Boot, REST APIs, SQL, data warehousing, mobile analytics"],
+  ["Device features", "Bluetooth, iBeacon, location services, push notifications, offline storage"],
+  ["Integrations", "Payments, booking platforms, email, customer acquisition tools, LLM APIs and agent workflows"],
+  ["Delivery", "Sprint planning, QA coordination, feature flags, remote configuration, App Store and Google Play releases"],
 ];
 
-const experienceHighlights = [
-  "Product rearchitecture",
-  "Unified analytics layer",
-  "Localization and bulk content tooling",
-  "AI-assisted editorial workflows",
-  "Store-compliant integrations",
-];
-
-const getSystemTheme = () => {
-  if (typeof window === "undefined") {
-    return "light";
-  }
-
-  return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-};
-
-function App() {
-  const [theme, setTheme] = useState(getSystemTheme);
-  const isDark = theme === "dark";
-
-  useEffect(() => {
+function Header() {
+  const [expanded, setExpanded] = useState(false);
+  const [dark, setDark] = useState(document.documentElement.dataset.theme === "dark");
+  const toggleTheme = () => {
+    const theme = dark ? "light" : "dark";
     document.documentElement.dataset.theme = theme;
-  }, [theme]);
-
-  useEffect(() => {
-    const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
-    const handleSystemThemeChange = (event) => {
-      setTheme(event.matches ? "dark" : "light");
-    };
-
-    mediaQuery.addEventListener("change", handleSystemThemeChange);
-
-    return () => {
-      mediaQuery.removeEventListener("change", handleSystemThemeChange);
-    };
-  }, []);
+    setDark(!dark);
+    try {
+      localStorage.setItem("theme", theme);
+    } catch {
+      // The switch still works when the browser blocks storage.
+    }
+  };
 
   return (
-    <main className="page-shell">
-      <button
-        className="theme-toggle"
-        type="button"
-        aria-label={`Switch to ${isDark ? "light" : "dark"} mode`}
-        onClick={() => setTheme(isDark ? "light" : "dark")}
-      >
-        {isDark ? <FiSun aria-hidden="true" /> : <FiMoon aria-hidden="true" />}
+    <header className="wrap" onBlur={event => {
+      if (!event.currentTarget.contains(event.relatedTarget)) setExpanded(false);
+    }} onKeyDown={event => {
+      if (expanded && event.key === "Escape") {
+        setExpanded(false);
+        document.getElementById("menu").focus();
+      }
+    }}>
+      <a className="brand" href="#top" onClick={() => setExpanded(false)}>
+        <span className="icon coffee" aria-hidden="true" />mattellison.dev
+      </a>
+      <button id="menu" aria-controls="navigation" aria-expanded={expanded}
+        onClick={() => setExpanded(!expanded)}>Menu</button>
+      <nav id="navigation" aria-label="Resume sections" className={expanded ? "expanded" : ""}>
+        {["Experience", "Projects", "Skills", "Education"].map(label => (
+          <a key={label} href={`#${label.toLowerCase()}`} onClick={() => setExpanded(false)}>{label}</a>
+        ))}
+      </nav>
+      <button className="theme" aria-label={`Switch to ${dark ? "light" : "dark"} mode`}
+        onClick={toggleTheme}>
+        <span className="icon" aria-hidden="true" />
       </button>
+    </header>
+  );
+}
 
-      <section className="intro" aria-labelledby="intro-heading">
-        <img className="portrait" src={mattImage} alt="Matt Ellison" />
-        <p className="availability">Software Engineer · Mobile Applications</p>
+function Intro() {
+  return (
+    <div id="top" className="hero">
+      <div className="landscape" aria-hidden="true">
+        <div className="sky" />
+        <div className="clouds" />
+        <div className="mountains" />
+        <div className="forest" />
+      </div>
+      <Header />
+      <section className="intro wrap" aria-labelledby="intro-heading">
         <h1 id="intro-heading">Matt Ellison</h1>
-        <p className="title">Software Engineer</p>
-        <p className="intro-copy">
-          Software engineer with seven years of experience building a location-based
-          audio content platform. I work hands-on across iOS, Android, backend
-          services, analytics infrastructure, and internal tools, turning open-ended
-          product goals into concrete, shippable work.
+        <p className="role">Software Engineer</p>
+        <p className="summary">
+          I build iOS and Android apps for audio tours and personal finance, along with the services behind them.
         </p>
-        <div className="intro-links" aria-label="Contact and social links">
-          <a href="https://github.com/MattEllison95"><FiGithub /> GitHub</a>
-          <a href="https://www.linkedin.com/in/matt-ellison-835a01b9/"><FiLinkedin /> LinkedIn</a>
+        <div className="links">
+          <a className="download" download href="/Matt-Ellison-Resume.pdf">
+            <span className="icon" aria-hidden="true" />Download resume
+          </a>
+          <a href="https://github.com/MattEllison95"><FaGithub aria-hidden="true" />GitHub</a>
+          <a href="https://www.linkedin.com/in/matt-ellison-835a01b9/"><FaLinkedin aria-hidden="true" />LinkedIn</a>
+          <a className="print-only" href="https://mattellison.dev">mattellison.dev</a>
         </div>
       </section>
+    </div>
+  );
+}
 
-      <section className="resume-section" aria-labelledby="experience-heading">
-        <h2 id="experience-heading">Experience</h2>
-        <article className="resume-card">
-          <div className="card-heading">
-            <img className="logo-contain" src={travelStorysLogo} alt="TravelStorysGPS logo" />
-            <div>
-              <h3>TravelStorysGPS, LLC</h3>
-              <p>Technical Team Lead · Remote</p>
-            </div>
-            <span>Nov 2017 - Present</span>
-          </div>
-          <p className="experience-summary">
-            Hands-on engineer on a two-person engineering team building a
-            location-based audio content platform. My work spans native iOS and
-            Android apps, backend services, an internal CMS, analytics
-            infrastructure, and customer-facing web properties.
+function Experience() {
+  return (
+    <section id="experience" aria-labelledby="experience-heading">
+      <h2 id="experience-heading">Experience</h2>
+      <article className="record">
+        <p className="date">Nov 2017 – Present <span>Remote</span></p>
+        <div>
+          <h3>Technical Team Lead</h3>
+          <a className="external company" href="https://travelstorys.com/">TravelStorysGPS, LLC</a>
+          <p>
+            I’m one of two engineers at TravelStorys. Our apps play stories as you pass landmarks. For indoor tours, I added support for Bluetooth beacons so visitors can put their phones away and listen as they walk.
           </p>
-          <p className="experience-summary secondary">
-            I take features from early product conversations through public release,
-            including a major rearchitecture from single-purpose audio player to
-            broader engagement platform. I built the analytics setup now used for
-            product decisions, designed content and localization tooling that turns
-            week-long manual work into a single session, and added AI-assisted
-            workflows that reduce editorial overhead.
-          </p>
-          <p className="experience-summary secondary">
-            I also own third-party integrations across payments, booking, email, and
-            customer acquisition tooling, coordinate with QA, help scope sprint work,
-            and manage App Store and Google Play releases.
-          </p>
-          <div className="highlight-list" aria-label="Experience highlights">
-            {experienceHighlights.map((highlight) => (
-              <span key={highlight}>{highlight}</span>
-            ))}
-          </div>
+          <ul>
+            <li>Expanded a standalone audio player into a tour platform with native apps, a shared API, a website and a content management system.</li>
+            <li>Built bulk editing and localization tools that cut a week of manual work to one session. Added AI tools to help editors prepare tour content.</li>
+            <li>Unified product analytics and integrated payment, booking and email services.</li>
+            <li>Plan sprints, coordinate QA and ship releases to both app stores.</li>
+          </ul>
+        </div>
+      </article>
+    </section>
+  );
+}
+
+function Projects() {
+  return (
+    <section id="projects" aria-labelledby="projects-heading">
+      <h2 id="projects-heading">Projects</h2>
+      <div className="projects">
+        <article>
+          <h3><a className="external" href="https://setaside.money/">Set Aside Money</a></h3>
+          <p>A budgeting app that helps you set money aside for upcoming expenses and see what’s left to spend. I work on the mobile apps, web interface and bank connections.</p>
         </article>
-      </section>
+        <article>
+          <h3><a className="external" href="https://macmesh.xyzzy.computer/">MacMesh</a></h3>
+          <p>A way to send messages over mesh radio from a vintage Macintosh. A board plugs into the modem port, and the software runs on System 6 and 7.</p>
+        </article>
+      </div>
+    </section>
+  );
+}
 
-      <section className="resume-section" aria-labelledby="education-heading">
-        <h2 id="education-heading">Education</h2>
-        <article className="resume-card">
-          <div className="card-heading">
-            <img className="logo-contain wide-logo" src={uccsLogo} alt="UCCS logo" />
+function App() {
+  return (
+    <>
+      <a className="skip" href="#experience">Skip to experience</a>
+      <Intro />
+      <main className="wrap">
+        <Experience />
+        <Projects />
+        <section id="skills" aria-labelledby="skills-heading">
+          <h2 id="skills-heading">Skills</h2>
+          <dl>
+            {skills.map(([area, tools]) => (
+              <div key={area}><dt>{area}</dt><dd>{tools}</dd></div>
+            ))}
+          </dl>
+        </section>
+        <section id="education" aria-labelledby="education-heading">
+          <h2 id="education-heading">Education</h2>
+          <article className="record">
+            <p className="date">Fall 2015 – Spring 2019</p>
             <div>
               <h3>University of Colorado Colorado Springs</h3>
-              <p>Bachelor of Innovation, Game Design and Development</p>
-              <p>Minor in Computer Science</p>
+              <p>Bachelor of Innovation in Game Design and Development<br />Minor in Computer Science</p>
+              <a className="external degree" href="https://innovation.uccs.edu/about/faq">What is a Bachelor of Innovation?</a>
             </div>
-            <span>Fall 2015 - Spring 2019</span>
-          </div>
-          <a className="education-link" href="https://innovation.uccs.edu/about/faq">
-            What is a Bachelor of Innovation?
-          </a>
-        </article>
-      </section>
-
-      <section className="resume-section" aria-labelledby="skills-heading">
-        <h2 id="skills-heading">Skills</h2>
-        <div className="skill-summary">
-          {skillCategories.map((category) => (
-            <article className="skill-row" key={category.label}>
-              <h3>{category.label}</h3>
-              <div className="skill-pills">
-                {category.items.map((skill) => (
-                  <span className="skill-pill" key={skill.name}>
-                    <skill.icon aria-hidden="true" />
-                    {skill.name}
-                  </span>
-                ))}
-              </div>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <footer>
-        <span>Copyright &copy; 2026 Matt Ellison</span>
+          </article>
+        </section>
+      </main>
+      <footer className="wrap">
+        <span>© {new Date().getFullYear()} Matt Ellison</span>
+        <a href="https://ansimuz.itch.io/mountain-dusk-parallax-background">Pixel art by Luis Zuno (Ansimuz)</a>
+        <a href="#top">Back to top <span className="icon" aria-hidden="true" /></a>
       </footer>
-    </main>
+    </>
   );
 }
 

@@ -1,0 +1,37 @@
+@page { size: letter; margin: .57in .65in; }
+
+@media print {
+  :root, :root[data-theme] {
+    color-scheme: light;
+    --text: #17141d;
+    --body: #2b2930;
+    --hero-text: var(--text);
+    --accent: #623a45;
+    --hero-accent: var(--accent);
+    --muted: #48424c;
+    --bg: white;
+    --sky: white;
+    font-size: 10.5pt;
+    line-height: 1.32;
+  }
+  header, footer, .skip, .landscape, .links .download, .links svg,
+  .degree, h2::before, h2::after, .external::after { display: none; }
+  .wrap { width: 100%; }
+  .hero { overflow: visible; }
+  .intro { padding: 0; position: relative; }
+  h1, [data-theme=light] h1 { margin: 0; font: 750 28pt/1 'DM Sans', sans-serif; text-shadow: none; }
+  .role { margin: 4pt 0 8pt; font: 600 14pt/1.2 'DM Sans', sans-serif; letter-spacing: 0; }
+  .summary { max-width: none; font-size: 1em; line-height: inherit; }
+  .links { position: absolute; top: 6pt; right: 0; margin: 0; gap: 10pt; }
+  .links a, .links .print-only { display: block; min-height: 0; text-decoration: underline; }
+  main section { padding-top: 13pt; }
+  h2 { font-size: 14pt; margin-bottom: 7pt; border-bottom: 1pt solid #aaa; padding-bottom: 3pt; }
+  h3 { font-size: 11.5pt; }
+  .record, dl > div { grid-template-columns: 25% 1fr; }
+  .record .date { font: 500 10pt/1.5 'DM Sans', sans-serif; letter-spacing: 0; }
+  main :is(p, ul, dd), dt, .company { font-size: 1em; }
+  .company { margin: 1pt 0 5pt; }
+  ul, li, .projects p, #education h3 + p { margin-top: 4pt; }
+  .projects { gap: 20pt; }
+  dl { gap: 4pt; }
+}

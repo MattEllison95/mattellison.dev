@@ -1,0 +1,113 @@
+/* Original 240px-high layers from Ansimuz's Mountain Dusk, versions A and B.
+   The narrower clouds and treelines tile horizontally on the same pixel grid. */
+.hero {
+  isolation: isolate;
+  position: relative;
+  overflow: hidden;
+  color: var(--hero-text);
+  background: var(--sky);
+}
+
+.landscape {
+  --size: clamp(650px, 64vw, 1030px);
+  --center: calc(50% + min(25vw, 405px));
+  --fade: linear-gradient(to right, transparent 29%, #0001 41%, #0009 55%, black 65%);
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  inset: 0;
+  image-rendering: pixelated;
+}
+
+.landscape > div {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  top: max(48px, 100% - var(--size) * .66);
+  height: calc(var(--size) * .75);
+  background-position: var(--center) bottom;
+  background-size: auto 100%;
+  background-repeat: repeat-x;
+  mask-image: var(--fade);
+}
+
+.landscape .sky {
+  background-image: url('./assets/dusk/sky.png');
+}
+.clouds {
+  background-image: url('./assets/dusk/near-clouds.png'), url('./assets/dusk/far-clouds.png');
+}
+.mountains {
+  background-image: url('./assets/dusk/mountains.png'), url('./assets/dusk/far-mountains.png');
+}
+.forest { background-image: url('./assets/dusk/trees.png'); }
+
+/* Bring the forest floor under the text, leaving the social links in clear sky. */
+.landscape::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 -11% 0;
+  height: 44%;
+  background: url('./assets/dusk/trees.png') repeat-x center bottom / auto 100%;
+  mask-image: linear-gradient(to right, black 42%, transparent 66%);
+}
+
+[data-theme=light] .landscape > div {
+  top: max(60px, 100% - var(--size) * .71);
+  mask-image: var(--fade), linear-gradient(transparent, black 23%);
+  mask-composite: intersect;
+}
+[data-theme=light] .landscape {
+  --fade: linear-gradient(to right, transparent 33%, #0001 42%, #0009 55%, black 66%);
+}
+[data-theme=light] .sky { background-image: url('./assets/sunset/sky.png'); }
+[data-theme=light] .clouds { background-image: url('./assets/sunset/far-mountains.png'); }
+[data-theme=light] .mountains { background-image: url('./assets/sunset/middle-mountains.png'); }
+[data-theme=light] .forest {
+  background-image: url('./assets/sunset/near-trees.png'), url('./assets/sunset/myst.png'), url('./assets/sunset/far-trees.png');
+}
+[data-theme=light] .landscape::after {
+  background-image: url("./assets/sunset/near-trees.png"), url("./assets/sunset/far-trees.png");
+  bottom: -8%;
+}
+
+@media (min-width: 1620px) {
+  .landscape, [data-theme=light] .landscape {
+    --fade: linear-gradient(to right, transparent calc(50% - 255px), #0001 calc(50% - 95px), black calc(50% + 255px), black calc(50% + 930px), transparent calc(50% + 1270px));
+  }
+  .landscape::after { mask-image: linear-gradient(to right, black 42%, transparent 66%, transparent calc(50% + 920px), black calc(50% + 1140px)); }
+}
+@media (max-width: 1100px) {
+  .landscape, [data-theme=light] .landscape {
+    --size: max(600px, 70vw);
+    --fade: linear-gradient(to right, transparent 36%, #0002 49%, black 68%);
+  }
+}
+@media (max-width: 767px) {
+  .landscape, [data-theme=light] .landscape {
+    --size: 100vw;
+    --center: 50%;
+    --fade: linear-gradient(transparent, black 7%);
+  }
+  .landscape::after { display: none; }
+  [data-theme=light] .landscape > div {
+    top: calc(100% - 69vw);
+    mask-image: linear-gradient(transparent, black 22%);
+  }
+}
+
+@supports (animation-timeline: scroll(root)) {
+  @media (prefers-reduced-motion: no-preference) {
+    .sky, .clouds, .mountains {
+      animation: recede linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 85vh;
+    }
+    .sky { --drift: 22%; }
+    .clouds { --drift: 16%; }
+    .mountains { --drift: 9%; }
+    @keyframes recede {
+      to { transform: translateY(var(--drift)); }
+    }
+  }
+}

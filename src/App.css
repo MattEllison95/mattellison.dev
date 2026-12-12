@@ -127,8 +127,16 @@ main :is(p, ul, dd) { font-size: 1.045rem; color: var(--body); }
 .external:hover, footer a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: .22em; }
 .company, .degree { display: inline-block; font-weight: 600; color: var(--accent); }
 .company { margin: 4px 0 16px; font-size: 1.1rem; }
-ul { padding-left: 1.25rem; margin-top: 18px; list-style: square; }
-li { padding-left: .45rem; margin-top: 10px; }
+.job-description p + p { margin-top: 1em; }
+.job-meta ul {
+  margin-top: 32px;
+  padding: 0 2rem 0 1rem;
+  list-style: square;
+  font-size: .93rem;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+li { padding-left: .25rem; margin-top: 12px; }
 li::marker { color: var(--accent); font-size: .85em; }
 .projects { display: grid; grid-template-columns: 1fr 1fr; gap: 7%; }
 .projects p, #education h3 + p { margin-top: 12px; }
@@ -192,6 +200,8 @@ footer .icon { --icon: url('pixelarticons/svg/arrow-up.svg'); margin-left: 6px; 
   h3 { font-size: 1.28rem; }
   main :is(p, ul, dd) { font-size: 1rem; }
   .record .date { margin-bottom: 6px; font-size: .85rem; }
+  .job-meta { display: contents; }
+  .job-meta ul { order: 1; margin-top: 10px; padding-right: 0; }
   .date span { display: inline; margin-left: 12px; }
   .company { font-size: 1rem; }
   footer { flex-direction: column; align-items: start; margin-top: 48px; }

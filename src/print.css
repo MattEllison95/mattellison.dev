@@ -31,7 +31,9 @@
   .record .date { font: 500 10pt/1.5 'DM Sans', sans-serif; letter-spacing: 0; }
   main :is(p, ul, dd), dt, .company { font-size: 1em; }
   .company { margin: 1pt 0 5pt; }
-  ul, li, .projects p, #education h3 + p { margin-top: 4pt; }
+  .job-meta ul { margin-top: 15pt; padding: 0 12pt 0 9pt; font-size: 9.5pt; line-height: 1.3; }
+  .job-description p + p, li { margin-top: 6pt; }
+  .projects p, #education h3 + p { margin-top: 4pt; }
   .projects { gap: 20pt; }
   dl { gap: 4pt; }
 }

@@ -84,19 +84,22 @@ function Experience() {
     <section id="experience" aria-labelledby="experience-heading">
       <h2 id="experience-heading">Experience</h2>
       <article className="record">
-        <p className="date">Nov 2017 – Present <span>Remote</span></p>
-        <div>
+        <div className="job-meta">
+          <p className="date">Nov 2017 – Present <span>Remote</span></p>
+          <ul aria-label="Experience highlights">
+            <li>Product rearchitecture</li>
+            <li>Unified analytics layer</li>
+            <li>Localization and bulk content tooling</li>
+            <li>AI-assisted editorial workflows</li>
+            <li>Store-compliant integrations</li>
+          </ul>
+        </div>
+        <div className="job-description">
           <h3>Technical Team Lead</h3>
           <a className="external company" href="https://travelstorys.com/">TravelStorysGPS, LLC</a>
-          <p>
-            I’m one of two engineers at TravelStorys. Our apps play stories as you pass landmarks. For indoor tours, I added support for Bluetooth beacons so visitors can put their phones away and listen as they walk.
-          </p>
-          <ul>
-            <li>Expanded a standalone audio player into a tour platform with native apps, a shared API, a website and a content management system.</li>
-            <li>Built bulk editing and localization tools that cut a week of manual work to one session. Added AI tools to help editors prepare tour content.</li>
-            <li>Unified product analytics and integrated payment, booking and email services.</li>
-            <li>Plan sprints, coordinate QA and ship releases to both app stores.</li>
-          </ul>
+          <p>Hands-on engineer on a two-person engineering team building a location-based audio content platform. My work spans native iOS and Android apps, backend services, an internal CMS, analytics infrastructure, and customer-facing web properties.</p>
+          <p>I take features from early product conversations through public release, including a major rearchitecture from single-purpose audio player to broader engagement platform. I built the analytics setup now used for product decisions, designed content and localization tooling that turns week-long manual work into a single session, and added AI-assisted workflows that reduce editorial overhead.</p>
+          <p>I also own third-party integrations across payments, booking, email, and customer acquisition tooling, coordinate with QA, help scope sprint work, and manage App Store and Google Play releases.</p>
         </div>
       </article>
     </section>
